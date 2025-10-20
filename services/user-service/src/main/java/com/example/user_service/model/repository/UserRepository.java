@@ -9,8 +9,6 @@ import com.example.user_service.model.entity.User;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
-     User findById(String id);
-
      Optional<User> findByUsername(String username);
 
      Optional<User> findByEmail(String email);
