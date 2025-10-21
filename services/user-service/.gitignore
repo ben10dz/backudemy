@@ -38,5 +38,6 @@ out/
 
 # Application config
 # Ignore all application.properties but keep example files
-application.properties
+/src/main/resources/application.properties
 !application.properties.example
+/src/main/resources/application-*.properties

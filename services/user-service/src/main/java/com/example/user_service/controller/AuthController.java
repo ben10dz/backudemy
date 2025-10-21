@@ -4,7 +4,7 @@ import com.example.user_service.model.dto.UserDto;
 import com.example.user_service.model.dto.request.LoginRequest;
 import com.example.user_service.model.dto.request.RegisterRequest;
 import com.example.user_service.model.dto.response.AuthResponse;
-import com.example.user_service.service.UserService;
+import com.example.user_service.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -22,7 +22,7 @@ import java.util.Map;
 public class AuthController {
 
     @Autowired
-    private UserService userService;
+    private AuthService userService;
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {

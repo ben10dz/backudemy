@@ -1,17 +1,13 @@
 package com.example.user_service.service;
 
-import com.example.user_service.model.dto.UserDto;
-import com.example.user_service.model.dto.request.LoginRequest;
-import com.example.user_service.model.dto.request.RegisterRequest;
-import com.example.user_service.model.dto.response.AuthResponse;
+import com.example.user_service.model.entity.User;
 
 public interface UserService {
 
-    String register(RegisterRequest request);
-
-    AuthResponse login(LoginRequest request);
-
-    UserDto getUserByUsername(String username);
-
-    // UserDto getUserById(Integer id);
+    String getAllUsers(String param);
+    User getUserById(Long userId);
+    // String createUser(String userInfo);
+    // String updateUser(String userId, String userInfo);
+    // String deleteUser(String userId);
+    // String getUserRole(String userId);
 }
