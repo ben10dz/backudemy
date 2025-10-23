@@ -1,0 +1,4 @@
+.services{padding:2.5rem 0}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1rem}
+.service-card{padding:1rem;border:1px solid #eee;border-radius:8px;background:#fff}
+.service-card h3{margin:0 0 .5rem}

@@ -1,0 +1,60 @@
+.navbar {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-white);
+  overflow: hidden;
+  top: 0;
+  left: 0;
+}
+.header {
+  padding: 0;
+  margin: 0;
+  position: relative;
+  padding-block: 0;
+  padding-inline: calc(2.4rem);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.04);
+  height: 4.8rem;
+}
+/* make container consistent with components */
+.container{max-width:1100px;margin:0 auto;padding:0 1rem}
+
+.logo {
+  color: #111;
+  font-size: 1.25rem;
+  padding: 8px 12px;
+  text-decoration: none;
+  font-weight: 600;
+  width: auto;
+  height:30px;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  margin-right: 1rem;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-items {
+  color: #111;
+  padding: 8px 12px;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.menu-items:hover {
+  background-color: #575757;
+}
+
+/* make sure page content doesn't hide under the fixed navbar */
+main, .page-content { padding-top: 4.8rem; }

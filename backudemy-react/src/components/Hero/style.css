@@ -1,0 +1,8 @@
+.hero{padding:6.5rem 0 3rem;background:linear-gradient(180deg,#f8fbff,white)}
+.hero-inner{display:flex;gap:2rem;align-items:center}
+.hero-copy{flex:1}
+.hero-copy h1{font-size:2rem;margin:0 0 0.5rem}
+.hero-copy p{color:#444}
+.hero-cta{margin-top:1rem;display:flex;gap:0.75rem}
+.hero-media{width:420px}
+.hero-card{height:220px;background:#e9eefc;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#466}
