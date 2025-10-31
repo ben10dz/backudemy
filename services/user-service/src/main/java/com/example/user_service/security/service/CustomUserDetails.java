@@ -50,7 +50,8 @@ public class CustomUserDetails implements UserDetails {
 
   @Override
   public String getUsername() {
-    return user.getUsername();
+    // Return email as the principal username so Authentication.getName() yields the user's email
+    return user.getEmail();
   }
 
   @Override

@@ -7,11 +7,13 @@ import com.example.user_service.model.dto.response.AuthResponse;
 
 public interface AuthService {
 
+    String sendVerificationEmail(String email);
+    
     String register(RegisterRequest request);
 
     AuthResponse login(LoginRequest request);
 
-    UserDto getUserByUsername(String username);
+    UserDto getUserByEmail(String email);
 
     // UserDto getUserById(Integer id);
 }

@@ -26,6 +26,7 @@ import com.example.user_service.security.jwt.JwtUtil;
 import com.example.user_service.security.service.CustomUserDetails;
 import com.example.user_service.service.AuthService;
 
+
 @Service
 public class AuthServiceImpl implements AuthService {
 
@@ -43,6 +44,13 @@ public class AuthServiceImpl implements AuthService {
 
         @Autowired
         private PasswordEncoder passwordEncoder;
+
+
+        @Override
+        public String sendVerificationEmail(String email) {
+                // Logic to send verification email
+        return "Verification email sent to " + email;
+        }
 
         @Override
         public String register(RegisterRequest registerRequest) {
@@ -64,7 +72,7 @@ public class AuthServiceImpl implements AuthService {
         public AuthResponse login(LoginRequest loginRequest) {
                 Authentication authentication = authenticationManager.authenticate(
                                 new UsernamePasswordAuthenticationToken(
-                                                loginRequest.getUsername(),
+                                                loginRequest.getEmail(),
                                                 loginRequest.getPassword()));
                 System.out.println("Generated Token:" + authentication);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
@@ -75,26 +83,26 @@ public class AuthServiceImpl implements AuthService {
                 System.out.println("roles: " + roles);
 
                 String accessToken = jwtTokenProvider.generateJwtAccessToken(
-                                userDetails.getUsername(),
+                                userDetails.getEmail(),
                                 userDetails.getId(),
                                 roles);
                 String refreshToken = jwtTokenProvider.generateJwtRefreshToken(
-                                userDetails.getUsername(),
+                                userDetails.getEmail(),
                                 userDetails.getId(),
                                 roles);
 
                 AuthResponse loginResponseDto = new AuthResponse(
-                                accessToken, refreshToken, userDetails.getUsername(), userDetails.getEmail());
+                                accessToken, refreshToken);
                 return loginResponseDto;
         }
 
         @Override
-        public UserDto getUserByUsername(String username) {
-                User user = userRepository.findByUsername(username)
+        public UserDto getUserByEmail(String email) {
+                User user = userRepository.findByEmail(email)
                                 .orElseThrow(() -> new RuntimeException("User not found"));
                 return new UserDto(
                                 user.getId(),
-                                user.getUsername(),
+                                user.getEmail(),
                                 user.getEmail());
         }
 

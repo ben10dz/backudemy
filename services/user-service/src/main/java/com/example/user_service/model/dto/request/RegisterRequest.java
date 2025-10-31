@@ -37,4 +37,10 @@ public class RegisterRequest {
 
     @Nullable
     private List <Role> roles;
+    
+    public RegisterRequest(String email, String password, String fullname) {
+        this.password = password;
+        this.fullname = fullname;
+        this.email = email;
+    }
 }

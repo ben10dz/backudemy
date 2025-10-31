@@ -20,6 +20,7 @@ export default function Header() {
             <li><a href="#about">About</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#features">Features</a></li>
+            
             <li><a className="btn" href="/login">Login</a></li>
             <li><a className="btn primary" href="/signup">Sign up</a></li>
             <li><ThemeToggle /></li>

@@ -18,7 +18,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "http://localhost:3000, http://localhost:4200, http://localhost:5173")
 public class AuthController {
 
     @Autowired
@@ -53,7 +53,8 @@ public class AuthController {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             String username = authentication.getName();
-            UserDto user = userService.getUserByUsername(username);
+            // authentication.getName() now returns the email (we use email as principal)
+            UserDto user = userService.getUserByEmail(username);
             return ResponseEntity.ok(user);
         } catch (RuntimeException e) {
             Map<String, String> error = new HashMap<>();
