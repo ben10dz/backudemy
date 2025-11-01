@@ -28,8 +28,8 @@ public class User {
     @Column(name = "id", unique = true, nullable = false)
     private Long id;
     
-    @Column(name = "username", unique = true, nullable = false)
-    private String username;
+    // @Column(name = "username", unique = true, nullable = false)
+    // private String username;
     
     @Column(name = "password", nullable = false)
     private String password;
@@ -57,9 +57,8 @@ public class User {
     public User() {
     }
 
-    public User(String email, String username, String password) {
+    public User(String email, String password) {
         this.email = email;
-        this.username = username;
         this.password = password;
         this.roles = new HashSet<>();
     }

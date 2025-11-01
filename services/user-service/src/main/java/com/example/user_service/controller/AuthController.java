@@ -5,8 +5,11 @@ import com.example.user_service.model.dto.request.LoginRequest;
 import com.example.user_service.model.dto.request.RegisterRequest;
 import com.example.user_service.model.dto.response.AuthResponse;
 import com.example.user_service.service.AuthService;
+import com.example.user_service.service.RegisterService;
+
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.security.oauth2.client.OAuth2ClientProperties.Registration;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -21,14 +24,19 @@ import java.util.Map;
 @CrossOrigin(origins = "http://localhost:3000, http://localhost:4200, http://localhost:5173")
 public class AuthController {
 
-    @Autowired
-    private AuthService userService;
+    private final RegisterService registerService;
+    private final AuthService authService;
+
+    public AuthController(RegisterService registrationService, AuthService authService) {
+        this.registerService = registrationService;
+        this.authService = authService;
+    }
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
+    public ResponseEntity<?> register(@RequestBody @Valid RegisterRequest requestDto) {
         try {
-            String response = userService.register(request);
-            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+            registerService.registerUser(requestDto);
+            return ResponseEntity.status(HttpStatus.CREATED).body("User registered successfully");
         } catch (RuntimeException e) {
             Map<String, String> error = new HashMap<>();
             error.put("error", e.getMessage());
@@ -39,7 +47,7 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
         try {
-            AuthResponse response = userService.login(request);
+            AuthResponse response = authService.login(request);
             return ResponseEntity.ok(response);
         } catch (RuntimeException e) {
             Map<String, String> error = new HashMap<>();
@@ -52,9 +60,8 @@ public class AuthController {
     public ResponseEntity<?> getCurrentUser() {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-            String username = authentication.getName();
-            // authentication.getName() now returns the email (we use email as principal)
-            UserDto user = userService.getUserByEmail(username);
+            String email = authentication.getName();
+            UserDto user = authService.getUserByEmail(email);
             return ResponseEntity.ok(user);
         } catch (RuntimeException e) {
             Map<String, String> error = new HashMap<>();

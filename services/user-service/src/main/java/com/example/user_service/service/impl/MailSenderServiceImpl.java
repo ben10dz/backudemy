@@ -23,7 +23,7 @@ public class MailSenderServiceImpl implements MailService {
 
     public void sendVerificationEmail(String to, String token) {
         String subject = "Email Verification";
-        String confirmationUrl = "http://localhost:8080/api/auth/verify?token=" + token;
+    String confirmationUrl = "http://localhost:8080/api/users/verify?token=" + token;
         String body = "Please click the following link to verify your email: " + confirmationUrl;
 
         SimpleMailMessage message = new SimpleMailMessage();
